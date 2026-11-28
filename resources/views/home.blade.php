@@ -13,6 +13,15 @@
 
         <button> Log Out </button>
     </form>
+    <div style="border: 1px solid black; padding: 20px; margin: 20px;">
+    <h2>Create a Post</h2>
+    <form action="/create-post" method="POST">
+        @csrf
+        <input type="text" name="title" placeholder="Title">
+        <textarea name="body" placeholder="Body"></textarea>
+        <button>Save Post</button>
+    </form>
+    </div>
     @else
     <h1>Welcome to the Home Page</h1>
     <div style="border: 1px solid black; padding: 20px; margin: 20px;">
