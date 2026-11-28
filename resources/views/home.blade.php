@@ -22,6 +22,16 @@
         <button>Save Post</button>
     </form>
     </div>
+    <div style="border: 1px solid black; padding: 20px; margin: 20px;">
+    <h2>All Posts</h2>
+        @foreach($posts as $post)
+        <div style="background-color: gray;">
+            <h3>{{$post['title']}}</h3>
+            {{$post['body']}}
+        @endforeach
+        </div>
+
+    </div>
     @else
     <h1>Welcome to the Home Page</h1>
     <div style="border: 1px solid black; padding: 20px; margin: 20px;">
