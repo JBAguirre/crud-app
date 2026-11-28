@@ -2,13 +2,15 @@
 
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
+use App\Models\Post;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $posts = [];
-    $posts = Auth::user()->userPosts()->latest()->get();
-    // $posts = Post::where('user_id', Auth::id())->get();
+    if (Auth::check()) {
+        $posts = Post::where('user_id', Auth::id())->latest()->get();
+    }
     return view('home', ['posts' => $posts]);
 });
 
