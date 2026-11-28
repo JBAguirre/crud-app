@@ -14,4 +14,6 @@ Route::post('/logout', [UserController::class, 'logout']);
 
 Route::post('/login', [UserController::class, 'login']);
 
-Route::post('/create-post', [PostController::class, 'create-post']);
+
+//Blog Post Routes
+Route::post('/create-post', [PostController::class, 'createPost']);
