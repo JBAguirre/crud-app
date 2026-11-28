@@ -5,6 +5,15 @@
     <title>Document</title>
 </head>
 <body>
+
+    @auth
+    <p>Congrats</p>
+    <form action="/logout" method="POST">
+        @csrf
+
+        <button> Log Out </button>
+    </form>
+    @else
     <h1>Welcome to the Home Page</h1>
     <div style="border: 1px solid black; padding: 20px; margin: 20px;">
         <h2>Register</h2>
@@ -16,5 +25,15 @@
             <button>Register</button>
         </form>
     </div>
+    <div style="border: 1px solid black; padding: 20px; margin: 20px;">
+        <h2>Login </h2>
+        <form action="/login" method="POST">
+            @csrf
+            <input type="text" name="loginname" placeholder="Name">
+            <input type="password" name="loginpassword" placeholder="Password">
+            <button>Log In</button>
+        </form>
+    </div>
+    @endauth
 </body>
 </html>
